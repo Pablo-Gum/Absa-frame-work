@@ -1,23 +1,18 @@
 package Commons;
 
-import PageObjects.LoginObjects;
+
+import Pages.LoginPage;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
-import com.codoid.products.fillo.Recordset;
 import com.google.common.io.Files;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.events.EventFiringDecorator;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testcontainers.shaded.com.fasterxml.jackson.databind.JsonNode;
-import org.testcontainers.shaded.com.fasterxml.jackson.databind.ObjectMapper;
-import org.testng.annotations.AfterSuite;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.BeforeTest;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -30,8 +25,6 @@ import java.util.Date;
 import java.util.Properties;
 import java.util.Random;
 
-import static org.apache.maven.artifact.ArtifactScopeEnum.test;
-
 public class BassClass extends webUtils{
     //Declaration Of variables & Objects
     public ExcelReader data = new ExcelReader();
@@ -41,7 +34,7 @@ public class BassClass extends webUtils{
     protected Properties prop;
     protected FileInputStream ip;
     protected static  ExtentReports repo;
-    LoginObjects loginObj;
+    public LoginPage loginObj;
 
     /****************************************************************
      Function description: gets the constant data from the properties file
@@ -63,12 +56,12 @@ public class BassClass extends webUtils{
         webUtils.setDriver(browser);
         webUtils.navigateToUrl(Url);
 
-        repo = Reporting.initializeExtentReports("Reporting/Absa_Assessment.html");
-        ExtentTest test = repo.createTest("Absa_Assessment").assignAuthor("Mogau");
+        repo = Reporting.initializeExtentReports("Reporting/SKL_Assessment.html");
+        ExtentTest test = repo.createTest("SKL_Assessment").assignAuthor("Tester Team");
         node = test.createNode("MyNode");
         DataFunction.dataFunction("Login",1);
 
-        loginObj= new LoginObjects(webUtils.getWebDriver());
+        loginObj = new LoginPage(webUtils.getWebDriver());
 
     }
 
